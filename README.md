@@ -14,6 +14,13 @@ GitHub Pages のユーザーサイトとして `https://isaok0325.github.io/` �
 | サポート | `https://isaok0325.github.io/loadflow/` | App Store Connect「サポート URL」 |
 | プライバシーポリシー（英語・正文） | `https://isaok0325.github.io/loadflow/privacy/` | App Store Connect（英語）／AdMob 同意メッセージ／アプリ本体 |
 | 同（各言語） | `…/privacy/{ja,es,ko,zh-Hant,zh-Hans}/` | App Store Connect の各言語 |
+| 広告の販売者の宣言 | `https://isaok0325.github.io/app-ads.txt` | 登録はしない＝ AdMob が ASC のマーケティング URL からドメインを辿って読む（LoadFlow #2） |
+
+## `app-ads.txt`（2026-11-28 設置・LoadFlow #2）
+
+- 🔴 **ドメインの直下から動かさない**（`/loadflow/` の下では読まれない）。`github.io` は Public Suffix List に載っているので、`isaok0325.github.io` が1つのドメインとして扱われる
+- 🔴 **消さない・行を書き換えない**＝ 無いと AdMob の買い手が入札を控え、広告の収益が落ちる。中身はパブリッシャー ID（AdMob のアプリ ID の `ca-app-pub-` と `~` の間）1行
+- 広告ネットワークを足すときは**1行ずつ追記**（LoadFlow 以外のアプリも同じパブリッシャー ID なら行は増えない）
 
 🔴 **アプリ本体（`LegalLinks`）の URL はバイナリに焼き込まれる**＝出荷後は審査を通さないと変えられず、
 旧バージョンは永久に旧 URL を叩く。**ホストを乗り換えるときは旧 URL を転送で生かしたまま**行うこと。
